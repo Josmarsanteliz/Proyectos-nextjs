@@ -8,7 +8,7 @@ export function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
 
   const navLinks = [
-    { name: "Inicio", href: "#", icon: <Terminal size={18} /> },
+    { name: "Inicio", href: "#home", icon: <Terminal size={18} /> },
     { name: "Stack", href: "#stack", icon: <Code2 size={18} /> },
     { name: "Proyectos", href: "#projects", icon: <Briefcase size={18} /> },
     { name: "Sobre mí", href: "#about", icon: <User size={18} /> },
@@ -16,61 +16,57 @@ export function Navbar() {
 
   return (
     <nav className="fixed top-0 left-0 right-0 z-[100] px-4 py-4">
-      <div className="max-w-4xl mx-auto">
-        <div className="bg-black/60 backdrop-blur-xl border border-primary/20 rounded-2xl px-4 py-3 flex items-center justify-between shadow-lg shadow-black/50">
-          {/* LOGO */}
-          <div className="flex items-center gap-2">
-            <div className="w-8 h-8 bg-primary rounded-lg flex items-center justify-center shadow-[0_0_10px_rgba(212,175,55,0.4)]">
-              <span className="text-black font-black text-xs">JS</span>
+      <div className="mx-auto max-w-4xl">
+        <div className="flex items-center justify-between rounded-full border border-white/10 bg-black/35 px-3 py-2.5 shadow-[0_10px_30px_rgba(0,0,0,0.35)] backdrop-blur-xl">
+          <div className="flex items-center gap-2.5">
+            <div className="flex h-8 w-8 items-center justify-center rounded-full border border-white/10 bg-white/5">
+              <span className="text-[9px] font-black tracking-[0.18em] text-primary">
+                J
+              </span>
             </div>
-            <span className="font-bold text-primary tracking-tight hidden xs:block">
+            <span className="hidden text-sm font-semibold tracking-tight text-white xs:block">
               Santeliz
             </span>
           </div>
 
-          {/* DESKTOP NAV */}
-          <div className="hidden md:flex items-center gap-6">
+          <div className="hidden items-center gap-6 md:flex">
             {navLinks.map((link) => (
               <a
                 key={link.name}
                 href={link.href}
-                className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors"
+                className="text-sm font-medium text-muted-foreground transition-colors hover:text-primary"
               >
                 {link.name}
               </a>
             ))}
           </div>
 
-          {/* BOTÓN CONTACTO (Desktop) - ¡AQUÍ PONEMOS EL MODAL! */}
           <div className="hidden md:block">
             <ContactModal />
           </div>
 
-          {/* MOBILE MENU BUTTON */}
           <button
-            className="md:hidden p-1 text-primary"
+            className="rounded-full border border-white/10 bg-white/5 p-2 text-primary md:hidden"
             onClick={() => setIsOpen(!isOpen)}
           >
-            {isOpen ? <X size={24} /> : <Menu size={24} />}
+            {isOpen ? <X size={18} /> : <Menu size={18} />}
           </button>
         </div>
 
-        {/* MOBILE DROPDOWN */}
         {isOpen && (
-          <div className="md:hidden mt-2 bg-black/95 backdrop-blur-2xl border border-primary/20 rounded-2xl p-4 space-y-4">
+          <div className="mt-2 rounded-2xl border border-white/10 bg-black/90 p-4 backdrop-blur-2xl md:hidden">
             {navLinks.map((link) => (
               <a
                 key={link.name}
                 href={link.href}
                 onClick={() => setIsOpen(false)}
-                className="flex items-center gap-3 text-muted-foreground hover:text-primary transition-colors py-2"
+                className="flex items-center gap-3 py-2.5 text-muted-foreground transition-colors hover:text-primary"
               >
                 <span className="text-primary">{link.icon}</span>
                 <span className="font-medium">{link.name}</span>
               </a>
             ))}
-            <div className="pt-2 border-t border-primary/10">
-              {/* MODAL TAMBIÉN EN MÓVIL */}
+            <div className="border-t border-white/10 pt-3">
               <ContactModal />
             </div>
           </div>

@@ -1,58 +1,109 @@
 @import "tailwindcss";
 
-@theme {
-  --color-primary: #d4af37;
-  --color-background: #050505;
-  --color-foreground: #ffffff;
-}
-
 :root {
   --background: #050505;
-  --foreground: #ffffff;
+  --foreground: #f8f8f8;
+  --card: #111111;
+  --card-foreground: #f8f8f8;
   --primary: #d4af37;
+  --primary-foreground: #050505;
+  --muted: #171717;
+  --muted-foreground: #a1a1aa;
+  --border: rgba(212, 175, 55, 0.25);
+  --radius: 0.75rem;
 }
 
-@layer base {
-  body {
-    background-color: #050505;
-    color: #ffffff;
-    -webkit-font-smoothing: antialiased;
-    /* Nebulosas de fondo */
-    background-image:
-      radial-gradient(at 0% 0%, rgba(212, 175, 55, 0.15) 0px, transparent 50%),
-      radial-gradient(at 100% 0%, rgba(212, 175, 55, 0.1) 0px, transparent 40%);
-    background-attachment: fixed;
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+}
+
+html {
+  color-scheme: dark;
+  scroll-behavior: smooth;
+  scroll-padding-top: 6rem;
+}
+
+html, body {
+  scroll-margin-top: 6rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: cubic-bezier(0.22, 1, 0.36, 1);
+    transition: scroll-behavior 0.8s ease;
   }
 }
 
-@layer utilities {
-  /* Carrusel infinito suave */
-  .animate-infinite-scroll {
-    display: flex;
-    width: max-content;
-    animation: infinite-scroll 25s linear infinite;
-    transition: all 0.8s cubic-bezier(0.2, 0, 0, 1);
-  }
+body {
+  background:
+    radial-gradient(circle at top, rgba(212, 175, 55, 0.1), transparent 25%),
+    linear-gradient(180deg, #050505 0%, #0c0c0c 100%);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
 
-  @keyframes infinite-scroll {
-    from {
-      transform: translateX(0);
-    }
-    to {
-      transform: translateX(-50%);
-    }
-  }
+* {
+  box-sizing: border-box;
+}
 
-  .pause-on-hover:hover .animate-infinite-scroll {
-    animation-play-state: paused;
-  }
+::selection {
+  background: rgba(212, 175, 55, 0.3);
+  color: white;
+}
 
-  .tech-card-hover {
-    transition: transform 0.3s ease-out;
-  }
+::-webkit-scrollbar {
+  width: 10px;
+}
 
-  .tech-card-hover:hover {
-    transform: translateY(-8px);
-    z-index: 50;
+::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(212, 175, 55, 0.4);
+  border-radius: 999px;
+}
+
+@keyframes tech-scroll {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.tech-marquee {
+  width: max-content;
+  min-width: max-content;
+  animation: tech-scroll 18s linear infinite;
+  will-change: transform;
+}
+
+.group:hover .tech-marquee {
+  animation-play-state: paused;
+}
+
+.tech-card-hover {
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.tech-card-hover:hover {
+  transform: translateY(-2px);
+  border-color: rgba(212, 175, 55, 0.6);
+  box-shadow: 0 0 20px rgba(212, 175, 55, 0.12);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tech-marquee {
+    animation: none;
   }
 }

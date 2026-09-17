@@ -7,7 +7,7 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
-import { Github, Linkedin, Mail, MessageSquare } from "lucide-react";
+import { Linkedin, Mail, MessageSquare } from "lucide-react";
 
 export function ContactModal() {
   return (
@@ -15,74 +15,73 @@ export function ContactModal() {
       <DialogTrigger asChild>
         <Button
           variant="outline"
-          className="w-full md:w-auto border-primary/50 text-primary hover:bg-primary/10 h-9 px-4 font-bold rounded-xl md:rounded-full transition-all active:scale-95"
+          className="h-9 w-full rounded-xl border-primary/50 px-4 font-bold text-primary transition-all active:scale-95 hover:bg-primary/10 md:w-auto md:rounded-full"
         >
           Contacto
         </Button>
       </DialogTrigger>
-      <DialogContent className="sm:max-w-[425px] bg-card border-primary/20">
-        <DialogHeader>
-          <DialogTitle className="text-2xl font-bold tracking-tighter">
-            HABLEMOS DE <span className="text-primary italic">SOFTWARE</span>
-          </DialogTitle>
-          <DialogDescription className="text-muted-foreground">
-            ¿Tienes un proyecto en mente o buscas un desarrollador .NET?
-            Conéctate conmigo.
-          </DialogDescription>
-        </DialogHeader>
+      <DialogContent className="overflow-hidden border border-primary/20 bg-[#0b0b0b]/95 p-0 shadow-[0_0_40px_rgba(212,175,55,0.10)] backdrop-blur-xl sm:max-w-[440px]">
+        <div className="border-b border-primary/10 bg-[radial-gradient(circle_at_top,_rgba(212,175,55,0.18),_transparent_60%)] p-5">
+          <DialogHeader className="space-y-3 text-left">
+            <span className="inline-flex w-fit rounded-full border border-primary/20 bg-primary/10 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.22em] text-primary">
+              Disponible
+            </span>
+            <DialogTitle className="text-2xl font-black tracking-tighter text-white">
+              HABLEMOS DE <span className="text-primary italic">SOFTWARE</span>
+            </DialogTitle>
+            <DialogDescription className="text-sm leading-relaxed text-muted-foreground">
+              ¿Tienes un proyecto en mente o buscas un desarrollador con enfoque
+              en backend, APIs y experiencias web limpias?
+            </DialogDescription>
+          </DialogHeader>
+        </div>
 
-        <div className="grid gap-4 py-4">
-          {/* Opción WhatsApp (Muy útil en Venezuela) */}
+        <div className="grid gap-3 p-5">
           <a
             href="https://wa.me/584124484182?text=Hola%20Josmar,%20vi%20tu%20portafolio%20y%20me%20gustar%C3%ADa%20conversar%20contigo%20sobre%20un%20proyecto%20de%20desarrollo."
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-4 p-4 rounded-xl bg-primary/10 border border-primary/20 hover:bg-primary/25 transition-all group"
+            className="group flex items-center gap-4 rounded-2xl border border-primary/20 bg-primary/10 p-4 transition-all hover:bg-primary/15"
           >
-            <div className="p-2 rounded-full bg-primary/20 text-primary group-hover:bg-primary group-hover:text-primary-foreground transition-all">
-              <MessageSquare size={20} />
+            <div className="rounded-full bg-primary/15 p-2.5 text-primary transition-all group-hover:bg-primary group-hover:text-black">
+              <MessageSquare size={18} />
             </div>
             <div className="text-left">
-              <p className="font-bold text-sm text-foreground">
-                WhatsApp Directo
-              </p>
-              <p className="text-xs text-muted-foreground italic">
-                Barquisimeto, Lara
-              </p>
+              <p className="text-sm font-bold text-white">WhatsApp Directo</p>
+              <p className="text-xs text-muted-foreground">Barquisimeto, Lara</p>
             </div>
           </a>
 
-          {/* Opción LinkedIn */}
           <a
             href="https://www.linkedin.com/in/josmar-antonio-santeliz-gonzalez-126365246/?locale=en"
             target="_blank"
-            className="flex items-center gap-4 p-4 rounded-xl bg-secondary/50 border border-border hover:border-primary/40 transition-all group"
+            rel="noopener noreferrer"
+            className="group flex items-center gap-4 rounded-2xl border border-border bg-secondary/40 p-4 transition-all hover:border-primary/40 hover:bg-secondary/50"
           >
-            <Linkedin className="text-primary group-hover:scale-110 transition-transform" />
+            <div className="rounded-full bg-primary/10 p-2.5 text-primary transition-all group-hover:scale-105">
+              <Linkedin size={18} />
+            </div>
             <div className="text-left">
-              <p className="font-bold text-sm">LinkedIn</p>
-              <p className="text-xs text-muted-foreground">
-                Conecta profesionalmente
-              </p>
+              <p className="text-sm font-bold text-white">LinkedIn</p>
+              <p className="text-xs text-muted-foreground">Conecta profesionalmente</p>
             </div>
           </a>
 
-          {/* Opción Email */}
           <a
             href="mailto:tu_correo@example.com"
-            className="flex items-center gap-4 p-4 rounded-xl bg-secondary/50 border border-border hover:border-primary/40 transition-all group"
+            className="group flex items-center gap-4 rounded-2xl border border-border bg-secondary/40 p-4 transition-all hover:border-primary/40 hover:bg-secondary/50"
           >
-            <Mail className="text-primary group-hover:scale-110 transition-transform" />
+            <div className="rounded-full bg-primary/10 p-2.5 text-primary transition-all group-hover:scale-105">
+              <Mail size={18} />
+            </div>
             <div className="text-left">
-              <p className="font-bold text-sm">Email</p>
-              <p className="text-xs text-muted-foreground">
-                Consultas formales
-              </p>
+              <p className="text-sm font-bold text-white">Email</p>
+              <p className="text-xs text-muted-foreground">Consultas formales</p>
             </div>
           </a>
         </div>
 
-        <div className="text-center text-[10px] text-muted-foreground uppercase tracking-widest mt-2">
+        <div className="border-t border-primary/10 px-5 py-3 text-center text-[10px] uppercase tracking-[0.25em] text-muted-foreground">
           Barquisimeto, Venezuela 🇻🇪
         </div>
       </DialogContent>

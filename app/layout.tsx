@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import "./FallingStarts.css";
 import { Navbar } from "@/components/navbar";
+import { FallingStars } from "@/components/FallingStarts";
 
 export const metadata: Metadata = {
   title: "Josmar Santeliz | Portafolio",
@@ -14,10 +16,12 @@ export default function RootLayout({
 }) {
   return (
     <html lang="es" className="dark">
-      <body className="antialiased selection:bg-primary/30 selection:text-primary bg-[#050505]">
+      <body className="antialiased selection:bg-primary/30 selection:text-primary bg-[#050505] relative min-h-screen">
+        <FallingStars /> {/* 2. Renderízalo aquí */}
         <Navbar />
-        {/* Sin padding-top aquí, ya lo manejamos en el home */}
-        {children}
+        <div className="relative z-10">
+          {children}
+        </div>
       </body>
     </html>
   );
